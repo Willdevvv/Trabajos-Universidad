@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Amo ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0a1a, #2d0a3e, #1a0a1a);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.6; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(720deg) scale(0.5); opacity: 0; }
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .big-heart {
+            font-size: 80px;
+            animation: pulse 1.5s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(to right, #ff6b9d, #ff9a9e, #fad0c4, #ff6b9d);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #d4a5d4;
+            font-weight: 300;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(15px); }
+        }
+
+        .reasons {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .reasons h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #ff9a9e;
+            margin-bottom: 3rem;
+        }
+
+        .reason-card {
+            background: rgba(255, 107, 157, 0.08);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .reason-card:nth-child(2) { animation-delay: 0.2s; }
+        .reason-card:nth-child(3) { animation-delay: 0.4s; }
+        .reason-card:nth-child(4) { animation-delay: 0.6s; }
+        .reason-card:nth-child(5) { animation-delay: 0.8s; }
+        .reason-card:nth-child(6) { animation-delay: 1.0s; }
+        .reason-card:nth-child(7) { animation-delay: 1.2s; }
+
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.2);
+        }
+
+        .reason-card .number {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 0.5rem;
+        }
+
+        .reason-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #e0c3e0;
+        }
+
+        .letter {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .letter-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 154, 158, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-content::before {
+            content: '💌';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+        }
+
+        .letter-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #ff9a9e;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-content p {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #d4c0d4;
+            margin-bottom: 1rem;
+        }
+
+        .letter-content .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #ff6b9d;
+            text-align: right;
+            margin-top: 2rem;
+        }
+
+        .counter-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .counter-section h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #ff9a9e;
+            margin-bottom: 2rem;
+        }
+
+        .love-counter {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b9d, #ff9a9e);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .love-counter .count {
+            display: block;
+            font-size: 3rem;
+            font-family: 'Great Vibes', cursive;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #8a6a8a;
+            font-size: 0.9rem;
+        }
+
+        .footer .big-heart-footer {
+            font-size: 2rem;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .letter-content { padding: 2rem 1.5rem; }
+            .reason-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="hearts-container" id="hearts"></div>
+
+    <section class="hero">
+        <div class="big-heart">❤️</div>
+        <h1>Te Amo</h1>
+        <p class="subtitle">Cada latido de mi corazón es por ti</p>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="reasons">
+        <h2>Por qué te amo tanto...</h2>
+
+        <div class="reason-card">
+            <div class="number">01</div>
+            <p>Porque tu sonrisa ilumina mis días más oscuros. Eres mi sol cuando el cielo está nublado.</p>
+        </div>
+        <div class="reason-card">
+            <div class="number">02</div>
+            <p>Porque contigo aprendí que el amor verdadero no duele, sino que te hace crecer y ser mejor persona cada día.</p>
+        </div>
+        <div class="reason-card">
+            <div class="number">03</div>
+            <p>Por la forma en que me miras, como si yo fuera lo más importante del mundo. Esa mirada lo vale todo.</p>
+        </div>
+        <div class="reason-card">
+            <div class="number">04</div>
+            <p>Porque en tus abrazos encontré mi lugar favorito en el universo. No necesito nada más cuando estoy contigo.</p>
+        </div>
+        <div class="reason-card">
+            <div class="number">05</div>
+            <p>Porque haces que las cosas simples se conviertan en los momentos más hermosos de mi vida.</p>
+        </div>
+        <div class="reason-card">
+            <div class="number">06</div>
+            <p>Porque eres mi mejor amiga, mi confidente, mi todo. Contigo quiero vivir cada aventura que la vida nos dé.</p>
+        </div>
+        <div class="reason-card">
+            <div class="number">07</div>
+            <p>Porque te amo hoy, te amaré mañana, y te amaré todos los días que me queden de vida. Y aún así, nunca será suficiente.</p>
+        </div>
+    </section>
+
+    <section class="letter">
+        <div class="letter-content">
+            <h2>Una carta para ti, mi amor</h2>
+            <p>Querida mía,</p>
+            <p>No existen palabras suficientes para describir lo que siento por ti. Eres la dueña de mis pensamientos, la razón de mi sonrisa, y la persona con quien quiero compartir cada segundo de mi vida.</p>
+            <p>Desde que llegaste, todo es mejor. Los días de lluvia se vuelven románticos, los momentos difíciles se vuelven llevaderos, y los días buenos se convierten en los mejores de mi existencia.</p>
+            <p>Gracias por existir, por ser tú, por quererme como soy. Te prometo que cada día haré todo lo posible por hacerte tan feliz como tú me haces a mí.</p>
+            <p>Te amo con toda mi alma, con todo mi corazón, con cada fibra de mi ser. Eres mi persona favorita, hoy y siempre.</p>
+            <div class="signature">Con todo mi amor, para ti ❤️</div>
+        </div>
+    </section>
+
+    <section class="counter-section">
+        <h2>Llevo enamorado de ti desde...</h2>
+        <div class="love-counter">
+            Tiempo amándote
+            <span class="count" id="loveTimer"></span>
+        </div>
+    </section>
+
+    <div class="footer">
+        <span class="big-heart-footer">❤️</span>
+        Hecho con mucho amor
+        <span class="big-heart-footer">❤️</span>
+        <br><br>
+        <small>Porque tú mereces saber lo mucho que eres amada</small>
+    </div>
+
+    <script>
+        const heartsContainer = document.getElementById('hearts');
+        const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '🩷', '🤍'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 15000);
+        }
+        setInterval(createHeart, 400);
+
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.width = (Math.random() * 3 + 1) + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        const startDate = new Date('2024-01-01');
+        const timerElement = document.getElementById('loveTimer');
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            timerElement.textContent = `${days} días, ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
